@@ -1,0 +1,203 @@
+@import '../../../scss/mixins/index.scss';
+
+.processSection {
+    padding: 100px 0;
+    background-color: rgba(241, 242, 244, 0.7);
+    overflow: hidden;
+
+    .header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+
+        .tag {
+            color: #8A2BE2;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 20px;
+            position: relative;
+
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                width: 40px;
+                height: 1px;
+                background-color: #8A2BE2;
+                opacity: 0.3;
+            }
+
+            &::before {
+                right: 100%;
+                margin-right: 15px;
+            }
+
+            &::after {
+                left: 100%;
+                margin-left: 15px;
+            }
+        }
+
+        h2 {
+            @include heading1;
+            color: #0f172a;
+            margin-bottom: 20px;
+
+            span {
+                color: #8A2BE2;
+            }
+        }
+
+        p {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-bottom: 60px;
+
+        @include breakpoint("md-max") {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include breakpoint("sm-max") {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+
+    .stepCard {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 24px;
+        border: 1px solid #e0e0e0;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+
+        &:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            border-color: rgba(79, 70, 229, 0.1);
+        }
+
+        .cardHeader {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .stepNumber {
+            width: 36px;
+            height: 36px;
+            background: #8A2BE2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .content {
+            flex: 1;
+
+            h3 {
+                font-size: 22px;
+                font-weight: 700;
+                color: #1e293b;
+                margin-bottom: 12px;
+            }
+
+            p {
+                font-size: 16px;
+                color: #64748b;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+        }
+
+        .imageWrapper {
+            margin-top: auto;
+            display: flex;
+            justify-content: flex-end;
+            color: #8A2BE2;
+            transition: all 0.5s ease;
+
+            svg {
+                width: 44px;
+                height: 44px;
+                stroke-width: 1.5;
+                filter: drop-shadow(0 4px 6px rgba(79, 70, 229, 0.15));
+            }
+        }
+
+        &:hover .imageWrapper {
+            transform: scale(1.1) rotate(4deg);
+            color: #8A2BE2;
+        }
+
+    }
+
+    .featuresFooter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 60px;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        flex-wrap: wrap;
+        gap: 30px;
+
+        .featureItem {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            .featureIcon {
+                width: 44px;
+                height: 44px;
+                background: rgba(79, 70, 229, 0.08);
+                color: #4f46e5;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .featureText {
+                display: flex;
+                flex-direction: column;
+
+                strong {
+                    font-size: 16px;
+                    color: #1e293b;
+                    font-weight: 600;
+                }
+
+                span {
+                    font-size: 15px;
+                    color: #64748b;
+                }
+            }
+        }
+
+        @include breakpoint("sm-max") {
+            justify-content: center;
+
+            .featureItem {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    }
+}

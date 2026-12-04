@@ -1,0 +1,192 @@
+@import '../../../scss/mixins/index.scss';
+
+.clientProfileSection {
+    background: #ffffff;
+    padding: 100px 0;
+    overflow: hidden;
+    position: relative;
+
+    @include breakpoint('md-max') {
+        padding: 80px 0;
+    }
+
+    @include breakpoint('sm-max') {
+        padding: 60px 0;
+    }
+
+    // Subtle background glow decorative elements
+    &::before {
+        content: '';
+        position: absolute;
+        top: -10%;
+        left: -10%;
+        width: 40%;
+        height: 50%;
+        background: radial-gradient(circle, rgba(138, 43, 226, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+        z-index: 1;
+        pointer-events: none;
+        filter: blur(60px);
+    }
+
+    .twoColLayout {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 80px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+
+        @include breakpoint('md-max') {
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+    }
+
+    .leftCol {
+        display: flex;
+        flex-direction: column;
+
+        @include breakpoint('md-max') {
+            align-items: center;
+            text-align: center;
+        }
+
+        .logoText {
+            font-size: 52px;
+            font-weight: 850;
+            color: #0F0F1A;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+
+            @include breakpoint('sm-max') {
+                font-size: 40px;
+            }
+
+            .logoBlue {
+                color: #2b82ff;
+                background: linear-gradient(135deg, #3fa9f5 0%, #2b82ff 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .logoSub {
+                font-size: 26px;
+                font-weight: 700;
+                color: #595959;
+                letter-spacing: 3.5px;
+                margin-top: 4px;
+
+                @include breakpoint('sm-max') {
+                    font-size: 18px;
+                    letter-spacing: 2px;
+                }
+            }
+        }
+
+        .heading {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0F0F1A;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            max-width: 580px;
+
+            @include breakpoint('sm-max') {
+                font-size: 18px;
+                margin-top: 24px;
+            }
+        }
+
+        .description {
+            font-size: 17px;
+            color: #595959;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 580px;
+
+            @include breakpoint('sm-max') {
+                font-size: 15px;
+                line-height: 1.6;
+                margin-bottom: 30px;
+            }
+        }
+
+        .buttonGroup {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            @include breakpoint('sm-max') {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+
+                :global(.button) {
+                    width: 100%;
+
+                    button {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            }
+
+            .arrowIcon {
+                width: 16px;
+                height: 16px;
+                stroke: currentColor;
+                transition: transform 0.3s ease;
+            }
+
+            // Slide arrow icon on hover
+            :global(.button):hover {
+                .arrowIcon {
+                    transform: translateX(4px);
+                }
+            }
+        }
+    }
+
+    .rightCol {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+
+        .imageWrap {
+            position: relative;
+            width: 100%;
+
+            @include breakpoint('md-max') {
+                max-width: 600px;
+            }
+
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        // Backglow effect
+        &::after {
+            content: '';
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.08) 0%, rgba(63, 169, 245, 0.04) 50%, rgba(255, 255, 255, 0) 100%);
+            z-index: -1;
+            filter: blur(50px);
+            pointer-events: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
