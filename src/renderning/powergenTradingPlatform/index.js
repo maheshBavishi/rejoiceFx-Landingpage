@@ -4,7 +4,7 @@ import AboutSection from './aboutSection'
 import WhyChoosePowergen from './whyChoosePowergen'
 import TradingEcosystem from './tradingEcosystem'
 import Mt5Integration from './mt5Integration'
-import WhyRejoiceFX from './whyRejoiceFX '
+import WhyRejoiceFX from './whyGenxel'
 import BenefitsSection from './benefitsSection'
 import FaqSection from './faqSection'
 

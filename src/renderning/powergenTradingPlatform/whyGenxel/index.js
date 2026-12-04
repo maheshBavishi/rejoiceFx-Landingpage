@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './whyRejoiceFX .module.scss';
+import styles from './whyGenxel.module.scss';
 import CommonButton from '@/components/commonButton';
 
 const reasons = [
@@ -37,7 +37,7 @@ const reasons = [
 
 export default function WhyRejoiceFX() {
     return (
-        <div className={styles.whyRejoiceFX Section}>
+        <div className={styles.whyRejoiceFXSection}>
             <div className="container-lg">
                 <div className="container">
                     <div className={styles.sectionHeader}>
