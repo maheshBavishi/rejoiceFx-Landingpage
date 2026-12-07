@@ -19,6 +19,7 @@ const servicesList = [
 ];
 
 export default function Helpsection() {
+    const whatsappLink = "https://wa.me/13436554483";
     const router = useRouter();
     const [contactData, setContactData] = useState({ country: "India", services: [] });
     const [error, setError] = useState({});
@@ -132,7 +133,7 @@ export default function Helpsection() {
                                 </div>
                                 <div className={styles.infoContent}>
                                     <span>Email Us</span>
-                                    <a href='mailto:enquiry@RejoiceFX technology.com'>enquiry@RejoiceFX technology.com</a>
+                                    <a href='mailto:yash@rejoicehub.com'>yash@rejoicehub.com</a>
                                 </div>
                             </div>
                             {/* call information */}
@@ -142,8 +143,7 @@ export default function Helpsection() {
                                 </div>
                                 <div className={styles.infoContent}>
                                     <span>Phone Number</span>
-                                    <a href="callto:tel:+971509496053">+971 50 949 6053</a>
-                                    <a href="callto:+91 97258 068 43">+91 97258 068 43</a>
+                                    <a href={whatsappLink} target='_blank'>+1 (343) 655-4483</a>
                                 </div>
                             </div>
 
